@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery | Nabillah Indah Fadillah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="progress"></div>
+<header><div class="wrap">
+<a href="index.html" class="logo">Nblaa<span>indh</span></a>
+<nav><ul id="menu"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="gallery.html">Portfolio</a></li><li><a href="pengalaman.html">Pengalaman</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+<div class="tools"><button class="icon-btn" id="theme" aria-label="Ganti tema"></button><button class="icon-btn" id="burger" aria-label="Menu">☰</button></div>
+</div></header>
+<main>
+<section><div class="wrap"><h1 class="sec-title">Galeri</h1><p class="sec-sub">Klik kartu untuk melihat detailnya.</p>
+<div class="filters"><button class="btn on" data-f="all">Semua</button><button class="btn" data-f="proyek">Proyek</button><button class="btn" data-f="kegiatan">Kegiatan</button><button class="btn" data-f="sertifikat">Sertifikat</button></div>
+<div class="grid"><button class="tile g1 foto" style="--img:url(proyek/healthcare.jpg)" data-img="proyek/healthcare.jpg" data-cat="proyek" data-title="HEALTHCARE+" data-desc="Sistem registrasi pasien Rumah Sakit Cendana Medika: form pendaftaran, cek status, dan halaman admin. HTML, CSS, JavaScript, data tersimpan di localStorage.">HEALTHCARE+</button><button class="tile g3 foto" style="--img:url(proyek/kisova.jpg)" data-img="proyek/kisova.jpg" data-cat="proyek" data-title="Kisova" data-desc="Website novel modern berisi 26 novel dan satu cerita pribadi bergenre romansa.">Kisova</button><button class="tile g4 foto" style="--img:url(proyek/velora.jpg)" data-img="proyek/velora.jpg" data-cat="proyek" data-title="VELORA Café" data-desc="Website kafe bertema luxury modern dengan tampilan mobile ala iPhone 15. HTML, CSS, JavaScript.">VELORA Café</button><button class="tile g1 foto" style="--img:url(proyek/beauty-bibul.jpg)" data-img="proyek/beauty-bibul.jpg" data-cat="proyek" data-title="Beauty Bibul" data-desc="Toko skincare, makeup, dan softlens: cari produk, filter kategori, keranjang, lalu pesan lewat WhatsApp.">Beauty Bibul</button><button class="tile g5 foto" style="--img:url(proyek/monetra.jpg)" data-img="proyek/monetra.jpg" data-cat="proyek" data-title="MONETRA" data-desc="Aplikasi Android pencatat keuangan berbasis Kotlin. Memakai RecyclerView, Adapter Pattern, dan komponen UI yang kompleks.">MONETRA</button></div></div></section>
+<div id="lightbox"><div class="lb"><div class="pic"></div><div><h3></h3><p></p><button class="btn fill" id="close" style="margin-top:1rem">Tutup</button></div></div></div>
+</main>
+<footer><div class="wrap"><p>© 2026 Nabillah Indah Fadillah. Dibuat dengan HTML, CSS, dan JavaScript.</p></div></footer>
+<button class="icon-btn" id="top" aria-label="Kembali ke atas">↑</button>
+<script src="data.js"></script>
+<script>
+(function(){const grid=document.querySelector('.grid'),fl=document.querySelector('.filters');
+ [['kegiatan','Kegiatan',kegiatan,k=>[[k.peran,k.tahun].filter(Boolean).join(', '),k.deskripsi].filter(Boolean).join('. ')],
+  ['sertifikat','Sertifikat',sertifikat,s=>[s.penerbit,s.tahun].filter(Boolean).join(', ')]].forEach(([cat,label,list,desc])=>{
+  const ada=list.filter(x=>x.gambar);
+  if(!ada.length){const b=document.createElement('button');b.className='tile foto kosong';b.disabled=true;b.dataset.cat=cat;b.textContent='Foto '+label.toLowerCase()+' segera ditambahkan';grid.appendChild(b);return}
+  ada.forEach(x=>{const b=document.createElement('button');b.className='tile foto';b.dataset.cat=cat;b.dataset.title=x.judul;b.dataset.desc=desc(x);b.dataset.img=x.gambar;
+   b.style.setProperty('--img','url("'+x.gambar+'")');b.textContent=x.judul;grid.appendChild(b)})})})();
+</script>
+<script src="script.js"></script>
+</body>
+</html>

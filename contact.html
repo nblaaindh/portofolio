@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | Nabillah Indah Fadillah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="progress"></div>
+<header><div class="wrap">
+<a href="index.html" class="logo">Nblaa<span>indh</span></a>
+<nav><ul id="menu"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="gallery.html">Portfolio</a></li><li><a href="pengalaman.html">Pengalaman</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+<div class="tools"><button class="icon-btn" id="theme" aria-label="Ganti tema"></button><button class="icon-btn" id="burger" aria-label="Menu">☰</button></div>
+</div></header>
+<main>
+<section><div class="wrap"><h1 class="sec-title">Hubungi saya</h1><p class="sec-sub">Punya proyek atau pertanyaan? Kirim pesan atau tinggalkan komentar, saya balas secepatnya.</p>
+<div class="cgrid">
+<div class="cleft">
+<form id="form" class="glassbox" novalidate>
+<div><label for="name">Nama</label><input id="name" name="name" autocomplete="name" placeholder="Nama kamu"><div class="err" id="e-name"></div></div>
+<div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="nama@email.com"><div class="err" id="e-email"></div></div>
+<div><label for="msg">Pesan</label><textarea id="msg" name="msg" rows="5" placeholder="Tulis pesanmu di sini"></textarea><div class="err" id="e-msg"></div></div>
+<button class="btn fill" type="submit">Kirim pesan</button><div id="ok" role="status">Pesan terkirim. Terima kasih!</div>
+</form>
+<div class="glassbox findbox"><h3>FIND ME</h3>
+<p><span class="link"><img class="ico" src="icons/email.png" alt=""> <a href="mailto:nblaaindah@gmail.com">nblaaindah@gmail.com</a></span></p>
+<p><span class="link"><img class="ico" src="icons/linkedin.png" alt=""> <a href="https://www.linkedin.com/in/nblaaindhf/" target="_blank" rel="noopener">Let's Connect di LinkedIn</a></span></p>
+<p><span class="link"><img class="ico" src="icons/github.png" alt=""> <a href="https://github.com/nblaaindh" target="_blank" rel="noopener">github.com/nblaaindh</a></span></p>
+<button class="btn line copy sm" id="copy" type="button">Salin email</button></div>
+</div>
+<div class="glassbox cright"><h3>Komentar</h3><p class="csub">Tinggalkan kesan atau sapaan untuk saya ✦</p>
+<form id="cform" novalidate>
+<div><label for="cn">Nama</label><input id="cn" maxlength="40" autocomplete="nickname" placeholder="Nama kamu"><div class="err" id="e-cn"></div></div>
+<div><label for="cm">Komentar</label><textarea id="cm" rows="3" maxlength="300" placeholder="Tulis komentarmu"></textarea><div class="err" id="e-cm"></div></div>
+<div><label>Foto profil <span class="opt">(opsional)</span></label><div class="pick"><label class="btn line sm" for="cp">Pilih foto</label><input id="cp" type="file" accept="image/*" hidden><span id="cpn">Maks 5MB</span><div class="err" id="e-cp"></div></div></div>
+<button class="btn fill" type="submit">Kirim komentar</button>
+</form>
+<div id="clist" aria-live="polite"></div>
+<small class="cnote">Komentar disimpan di browser ini saja, jadi hanya terlihat olehmu di perangkat ini.</small></div>
+</div></div></section>
+</main>
+<footer><div class="wrap"><p>© 2026 Nabillah Indah Fadillah. Dibuat dengan HTML, CSS, dan JavaScript.</p></div></footer>
+<button class="icon-btn" id="top" aria-label="Kembali ke atas">↑</button>
+<script src="script.js"></script>
+</body>
+</html>

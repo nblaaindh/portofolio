@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pengalaman | Nabillah Indah Fadillah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="progress"></div>
+<header><div class="wrap">
+<a href="index.html" class="logo">Nblaa<span>indh</span></a>
+<nav><ul id="menu"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="gallery.html">Portfolio</a></li><li><a href="pengalaman.html">Pengalaman</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+<div class="tools"><button class="icon-btn" id="theme" aria-label="Ganti tema"></button><button class="icon-btn" id="burger" aria-label="Menu">☰</button></div>
+</div></header>
+<main>
+<section><div class="wrap"><h1 class="sec-title">Pengalaman</h1><p class="sec-sub">Pendidikan, magang, proyek, organisasi, dan sertifikat.</p>
+<h2 class="sub">Pendidikan</h2>
+<ul class="tl"><li><h3>AMIK ITMI</h3><p>Manajemen Informatika</p></li><li><h3>SMK Swasta Teladan Medan</h3><p>Teknik Komputer dan Jaringan (TKJ)</p></li></ul>
+<h2 class="sub">Magang</h2>
+<ul class="tl"><li><h3>Kominfo</h3><p>Pengalaman magang di instansi pemerintah bidang komunikasi dan informatika.</p></li></ul>
+<h2 class="sub">Pengalaman proyek</h2>
+<ul class="tl">
+<li><h3>Aplikasi MONETRA</h3><p>Membangun aplikasi Android pencatat keuangan dengan Kotlin, memakai RecyclerView, Adapter Pattern, dan komponen UI yang kompleks.</p></li>
+<li><h3>Background Processing Android</h3><p>Mempelajari Service, WorkManager, dan Broadcast Receiver, dengan studi kasus aplikasi Battery Reminder.</p></li>
+<li><h3>Web service dengan Retrofit</h3><p>Mempelajari RESTful API dan Retrofit untuk menghubungkan aplikasi Android dengan server.</p></li>
+<li><h3>Unit testing dan UI testing</h3><p>Menguji aplikasi Smart Calculator (Java) memakai JUnit dan Espresso.</p></li>
+<li><h3>Proyek web</h3><p>Membuat HEALTHCARE+, Kisova, VELORA Café, dan Beauty Bibul dengan HTML, CSS, dan JavaScript.</p></li>
+</ul>
+<h2 class="sub">Organisasi dan kegiatan</h2>
+<div class="grid" id="kegiatan"></div>
+<h2 class="sub">Sertifikat</h2>
+<div class="grid" id="sertifikat"></div>
+</div></section>
+</main>
+<footer><div class="wrap"><p>© 2026 Nabillah Indah Fadillah. Dibuat dengan HTML, CSS, dan JavaScript.</p></div></footer>
+<button class="icon-btn" id="top" aria-label="Kembali ke atas">↑</button>
+<script src="data.js"></script>
+<script>
+const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function tampil(id,list,kosong,meta){
+ const el=document.getElementById(id);
+ el.innerHTML=list.length?list.map(x=>`<a class="card cert" ${x.gambar?`href="${esc(x.gambar)}" target="_blank" rel="noopener"`:''}>${x.gambar?`<img src="${esc(x.gambar)}" alt="${esc(x.judul)}" loading="lazy" onerror="this.remove()">`:''}<h3>${esc(x.judul)}</h3><p>${meta(x)}</p>${x.deskripsi?`<p>${esc(x.deskripsi)}</p>`:''}</a>`).join(''):`<div class="card empty"><h3>Segera ditambahkan</h3><p>${kosong}</p></div>`}
+tampil('sertifikat',sertifikat,'Sertifikat pelatihan akan tampil di sini.',x=>esc([x.penerbit,x.tahun].filter(Boolean).join(', ')));
+tampil('kegiatan',kegiatan,'Organisasi dan kegiatan akan tampil di sini.',x=>esc([x.peran,x.tahun].filter(Boolean).join(', ')));
+</script>
+<script src="script.js"></script>
+</body>
+</html>
